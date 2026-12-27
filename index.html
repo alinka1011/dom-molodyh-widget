@@ -2,10 +2,24 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Дом молодых</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дом молодых — бронирование</title>
+  <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
 </head>
 <body>
   <h1>Виджет бронирования Дома молодых</h1>
   <p>Скоро здесь будет каталог пространств.</p>
+
+  <script>
+    vkBridge.send('VKWebAppInit')
+      .then((data) => {
+        if (data.result) {
+          console.log('VK Bridge инициализирован');
+        }
+      })
+      .catch((error) => {
+        console.error('Ошибка инициализации:', error);
+      });
+  </script>
 </body>
 </html>
